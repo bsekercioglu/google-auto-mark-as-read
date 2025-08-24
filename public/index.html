@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Otomatik Yönetici</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .hero-section {
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+        .login-btn {
+            background: #4285f4;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .login-btn:hover {
+            background: #3367d6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+        .features-section {
+            padding: 80px 0;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #4285f4;
+            margin-bottom: 20px;
+        }
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .feature-text {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">
+                <i class="fas fa-envelope-open-text me-3"></i>
+                Gmail Otomatik Yönetici
+            </h1>
+            <p class="hero-subtitle">
+                Gmail hesabınızı otomatik olarak yönetin, okunmamış e-postaları toplu işaretleyin ve gereksiz e-postaları temizleyin
+            </p>
+            <a href="/auth/google" class="login-btn">
+                <i class="fab fa-google me-2"></i>
+                Google ile Giriş Yap
+            </a>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-check-double feature-icon"></i>
+                        <h3 class="feature-title">Toplu Okundu İşaretleme</h3>
+                        <p class="feature-text">
+                            Tüm okunmamış e-postalarınızı tek seferde okundu olarak işaretleyin. 
+                            Gmail'deki okunmamış e-posta sayısını sıfırlayın.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-trash-alt feature-icon"></i>
+                        <h3 class="feature-title">Akıllı E-posta Temizleme</h3>
+                        <p class="feature-text">
+                            Belirli tarihten önce gelen veya belirli boyuttan büyük e-postaları 
+                            otomatik olarak silin. Gmail depolama alanınızı temizleyin.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h3 class="feature-title">Güvenli ve Hızlı</h3>
+                        <p class="feature-text">
+                            Google OAuth 2.0 ile güvenli kimlik doğrulama. 
+                            Tüm işlemler hızlı ve güvenli şekilde gerçekleştirilir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Dashboard - Otomatik Yönetici</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #4285f4 !important;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4285f4;
+        }
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .action-card:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background: #4285f4;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 600;
+        }
+        .btn-danger {
+            background: #dc3545;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 600;
+        }
+        .icon-large {
+            font-size: 2.5rem;
+            color: #4285f4;
+            margin-bottom: 15px;
+        }
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #4285f4;
+            box-shadow: 0 0 0 0.2rem rgba(66, 133, 244, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-envelope-open-text me-2"></i>
+                Gmail Otomatik Yönetici
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/logout">
+                    <i class="fas fa-sign-out-alt me-1"></i>
+                    Çıkış Yap
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- İstatistikler -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="stats-card">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-envelope icon-large"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0" id="totalEmails">-</h3>
+                            <p class="text-muted mb-0">Toplam E-posta (Tahmini)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="stats-card">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-envelope-open icon-large"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0" id="unreadEmails">-</h3>
+                            <p class="text-muted mb-0">Okunmamış E-posta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- İstatistik Hata Mesajları -->
+        <div class="row">
+            <div class="col-12">
+                <div id="statsResult"></div>
+            </div>
+        </div>
+
+        <!-- E-posta İşlemleri -->
+        <div class="row">
+            <!-- Toplu Okundu İşaretleme -->
+            <div class="col-md-6">
+                <div class="action-card">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-check-double icon-large"></i>
+                        <h4>Toplu Okundu İşaretleme</h4>
+                        <p class="text-muted">Tüm okunmamış e-postaları okundu olarak işaretleyin</p>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button class="btn btn-primary btn-lg" onclick="markAllAsRead()">
+                            <i class="fas fa-check me-2"></i>
+                            Tümünü Okundu İşaretle
+                        </button>
+                    </div>
+                    
+                    <div id="markReadResult" class="mt-3"></div>
+                </div>
+            </div>
+
+            <!-- E-posta Silme -->
+            <div class="col-md-6">
+                <div class="action-card">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-trash-alt icon-large"></i>
+                        <h4>E-posta Temizleme</h4>
+                        <p class="text-muted">Belirli kriterlere göre e-postaları silin</p>
+                    </div>
+                    
+                    <form id="deleteForm">
+                        <div class="mb-3">
+                            <label for="beforeDate" class="form-label">Bu Tarihten Önce</label>
+                            <input type="date" class="form-control" id="beforeDate">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="minSizeKB" class="form-label">Minimum Boyut (KB)</label>
+                            <input type="number" class="form-control" id="minSizeKB" placeholder="Örn: 1024" min="1">
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="fas fa-trash me-2"></i>
+                                E-postaları Sil
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="deleteResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bilgi Kartları -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-info-circle me-2"></i>Önemli Bilgiler</h5>
+                    <ul class="mb-0">
+                        <li><strong>Toplu Okundu İşaretleme:</strong> Tüm okunmamış e-postalarınızı tek seferde okundu olarak işaretler.</li>
+                        <li><strong>E-posta Silme:</strong> Belirttiğiniz kriterlere uygun e-postalar kalıcı olarak silinir. Bu işlem geri alınamaz!</li>
+                        <li><strong>Güvenlik:</strong> Tüm işlemler Google OAuth 2.0 ile güvenli şekilde yapılır.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
